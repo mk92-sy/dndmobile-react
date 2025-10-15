@@ -1,0 +1,1236 @@
+/*
+@media screen and (max-width:1440px) {
+
+ }
+*/
+// .wrap.main {padding-top:10rem;}
+header,
+.menu-toggle {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.hide-on-scroll {
+  pointer-events: none; /* 필요 시 클릭 방지 */
+  opacity: 0;
+  transform: translateY(-100%) !important;
+}
+
+
+.visually-hidden {
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  white-space: nowrap !important;
+}
+
+//new-header
+.pjt-header-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 0;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  // @include vw-convert-pc(padding, 26 0 26 0);
+  // @include vw-convert-pc(padding-top, 26);
+  // @include vw-convert-pc(padding-bottom, 27);
+  // @include vw-convert-pc(padding-right, 40);
+  background-color: #000;
+  font-weight: 700;
+  color: #fff;
+  @include vw-font-size-pc(20);
+
+  // 중앙 텍스트
+}
+
+.intro-video {
+  .pjt-top-full {
+    display: flex;
+    padding: 0;
+  }
+
+  .videos-wrap {
+    overflow: hidden;
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+
+    &.hide-mobile {
+      display: block;
+    }
+
+    &.hide-pc {
+      display: none;
+    }
+  }
+
+  .video-background {
+    width: 100%;
+    height: 100%;
+  }
+}
+.intro-panel {
+  padding-top: 10rem;
+}
+.thumnail {
+  // padding-top: 100px;
+  position: relative;
+  .pjt-top-full {
+    padding: 0;
+  }
+}
+@media screen and (max-width: 767px) {
+  .intro-panel {
+    padding-top: 5rem;
+  }
+}
+// .box-lst > .portfolio-item .pf-item:not(.active) .pf-eff {transform:translateY(100%);}
+.box-lst > .portfolio-item .pf-item .pf-eff {
+  transform: translateY(100%) !important;
+}
+.box-lst > .portfolio-item .pf-item.active .pf-eff {
+  transform: translateY(0) !important;
+}
+.box-lst {
+  width: calc((100% - 24px) / 2);
+
+  & + .box-lst > .portfolio-item {
+    // background:red;
+  }
+
+  &-wrap {
+    @include vw-convert-pc(padding, 0 48);
+    display: flex;
+    justify-content: space-between;
+    flex-direction: row;
+    margin: 0 auto;
+    max-width: 1600px;
+    // margin-top: 60px;
+    .cols {
+      display: flex;
+      justify-content: space-between;
+      width: calc((100% - 24px) / 2);
+    }
+  }
+  & > .portfolio {
+    &-item {
+      & + .portfolio-item {
+        margin-top: 24px;
+      }
+      &.flip-left {
+        .pf-item {
+          position: relative;
+          perspective: 1200px; /* 3D 효과 */
+        }
+
+        .pf-eff.flip {
+          transform-style: preserve-3d;
+          transform-origin: center left;
+          backface-visibility: hidden;
+          /* 초기 상태는 0도 */
+          transform: rotateY(0deg);
+        }
+      }
+      .pf {
+        &-item {
+
+          overflow: hidden; //
+          position: relative;
+          position: relative;
+          width: 100%;
+          &.lg {
+            @include vw-convert-pc(height, 542);
+            // height: 542px;
+          }
+          @include vw-convert-pc(height, 382);
+          & > a {
+            display: block;
+          }
+
+          .thumb-label {
+            padding: 0;
+            position: absolute;
+            background-color: transparent;
+            font-weight: 700;
+            color: #fff;
+            @include vw-convert-pc(top, 32);
+            @include vw-convert-pc(left, 32);
+            @include vw-font-size-pc(24);
+
+            &.g800 {
+              color: #24262d;
+            }
+          }
+          &.active {
+            border: 1px solid #1a1c23;
+            .marquee-wrap {
+              position: relative;
+              z-index: 10;
+            }
+            .thumb-img,
+            .lottie-wrap {
+              transform: translateY(-100%);
+              opacity: 0;
+            }
+            .thumb-btn {
+              z-index: 11;
+              transform: translateY(0);
+              opacity: 1;
+            }
+
+            .pf-eff {
+              z-index:5;
+              cursor: default;
+              transform: translateY(0);
+            }
+          }
+        }
+        &-cont {
+          position: relative;
+          width: 100%;
+          height: 100%;
+
+          &.lnk {
+            cursor: pointer;
+          }
+          .lottie-wrap {
+            overflow: hidden;
+            position: relative;
+            width: 100%;
+            height: 100%;
+            // aspect-ratio: 16/9;
+            // transform: translateY(0);
+            transition:
+              transform 0.3s ease-in-out,
+              opacity 0.5s ease-in-out;
+            lottie-player {
+              display: block;
+              position: absolute;
+              bottom: 0;
+              left: 0;
+              width: 100%;
+              height: auto;
+              transition:
+                transform 0.3s ease-in-out,
+                opacity 0.5s ease-in-out;
+              // aspect-ratio: 16/9;
+              cursor: pointer;
+              object-fit: cover;
+              &.thumb {
+                &-sc {
+                  bottom: 0;
+                }
+              }
+            }
+            &.thumb {
+              &-samsung {
+                background-color: #430097;
+              }
+              &-kb {
+                background-color: #ffda48;
+              }
+              &-hdCard {
+                background-color: #000000;
+              }
+              &-hanacard {
+                background-color: #25bfc5;
+              }
+              &-kika {
+                background-color: #fd9b1e;
+              }
+            }
+          }
+
+          .thumb-img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            transition:
+              transform 0.3s ease-in-out,
+              opacity 0.5s ease-in-out;
+            cursor: pointer;
+            object-fit: cover;
+          }
+
+          .thumb-btn {
+            position: absolute;
+            bottom: 0;
+            z-index: 2;
+            width: 100%;
+            height: 100%;
+            transition:
+              transform 0.5s ease-in-out,
+              opacity 0.5s ease-in-out;
+            cursor: pointer;
+            //bottom: 32px;
+            //width: 100%;
+            //height: 52px;
+            transform: translateY(100%);
+            opacity: 0;
+            &::after {
+              display: block;
+              position: absolute;
+              // @include vw-convert-pc(right, 32);
+              // @include vw-convert-pc(bottom, 32);
+              right: 32px;
+              bottom: 32px;
+              width: 93px;
+              height: 93px;
+              background-image: url("../assets/images/btn_arrow_next.png");
+              background-repeat: no-repeat;
+              background-position: 0 100%;
+              background-size: contain;
+              content: "";
+            }
+          }
+        }
+        &-eff {
+          justify-content: center;
+          position: absolute;
+          top: 0;
+          left: 0;
+          z-index: 1;
+          width: 100%;
+          height: 100%;
+          background: #fff;
+          text-align: center;
+          // transform: translateY(100%);
+          transition: transform 0.3s ease-in-out;
+          cursor: pointer;
+          @include vw-convert-pc(padding, 32 0 32 32);
+        }
+        &-logo {
+          position: absolute;
+          z-index: 2;
+          // top: 32px; left: 32px;
+          width: auto;
+          // height: 34px;
+          min-height: 24px;
+          @include vw-convert-pc(top, 32);
+          @include vw-convert-pc(left, 32);
+          @include vw-convert-pc(height, 34);
+          & + .marquee-wrap {@include vw-convert-pc(top, 15);}
+        }
+        &-company {
+          display: flex;
+          justify-content: start;
+          font-weight: 300;
+          color: #1a1c23;
+          @include vw-font-size-pc(24);
+          @include vw-convert-pc(margin-top, 98);
+        }
+        &-desc {
+          display: flex;
+          font-weight: 700;
+          line-height: 1.2;
+          color: #24262d;
+          text-align: left;
+          @include vw-font-size-pc(40);
+          @include vw-convert-pc(margin-top, 16);
+        }
+      }
+    }
+  }
+}
+.marquee-wrap {
+  @include vw-convert-pc(margin-right, 32);
+  .pf {
+    &-company {
+      margin: 24px 0 15px !important;
+    }
+    &-list-item {
+      @include vw-convert-pc(height, 260);
+      overflow: hidden;
+      position: relative;
+
+      &::before,
+      &::after {
+        position: absolute;
+        right: 0;
+        left: 0;
+        // height: 50px;
+        z-index: 2;
+        content: "";
+        @include vw-convert-pc(height, 50);
+      }
+      &::before {
+        top: 0;
+        background: linear-gradient(to bottom, white, rgba(255, 255, 255, 0));
+      }
+      &::after {
+        bottom: 0;
+        background: linear-gradient(to top, white, rgba(255, 255, 255, 0));
+      }
+      & > li {
+        border-bottom: 1px #ddd solid;
+        position: absolute;
+        right: 0;
+        left: 0;
+        text-align: left;
+        &[onclick] {
+          cursor: pointer;
+        }
+        & > .value {
+          padding: 15px 0;
+          font-weight: 700;
+          line-height: 1.2;
+          color: #24262d;
+          text-align: left;
+          word-break: keep-all;
+          @include vw-font-size-pc(40);
+        }
+      }
+    }
+  }
+  .view-btn {
+    @include vw-font-size-pc(22);
+    display: block;
+    margin-top: 10px;
+    position: relative;
+    width: 100%;
+    background-image: url("../assets/images/btn_arrow_next.png");
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: contain;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    // &::after {
+    //   position: absolute;
+    //   // @include vw-convert-pc(right, 32);
+    //   // @include vw-convert-pc(bottom, 32);
+    //   right: 0;
+    //   bottom: 0;
+    //   display: block;
+    //   content: "";
+    //   width: 100%;
+    //   height: 100%;
+    //   background-image: url("../assets/images/btn_arrow_next.png");
+    //   background-repeat: no-repeat;
+    //   background-size: contain;
+    //   background-position: 0 100%;
+    // }
+  }
+}
+.pf-item.lg {
+  .marquee-wrap {
+    .pf {
+      &-list-item {
+        @include vw-convert-pc(height, 280);
+      }
+    }
+  }
+}
+@media (max-width: 480px) {
+  .pf-item.lg {
+    .marquee-wrap {
+      .pf {
+        &-list-item {
+          @include vw-convert-mo(height, 280);
+        }
+      }
+    }
+  }
+  .marquee-wrap {
+  }
+}
+
+@media (max-width: 767px) {
+  .box-lst-wrap .cols .box-lst .portfolio-item .pf-company {
+    margin-top: 32px;
+  }
+}
+
+.pf-btn-wrap {
+  @include vw-convert-pc(width, 440);
+  // @include vw-convert-pc(height, 80);
+  // height: 80px;
+  border: 1px solid #24262d;
+  // @include vw-font-size-pc(24);
+  // height: 80px;
+  font-size: 24px;
+  font-weight: 600;
+  color: #24262d;
+  // margin: 0 auto;
+  // margin-top: 140px;
+  @include vw-convert-pc(margin, 140 auto 280);
+  > .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    @include vw-convert-pc(padding, 23 0);
+    // padding:23px 0;
+    // @include vw-font-size-pc(24);
+    &::after {
+      display: block;
+      min-width: 12px;
+      min-height: 12px;
+      background-image: url(../assets/images/svg/icon_arrow_24.svg);
+      // background-image: url(../assets/images/svg/icon_arrow_24.svg);
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 100%;
+      content: "";
+      @include vw-convert-pc(width, 24);
+      @include vw-convert-pc(height, 24);
+      @include vw-convert-pc(margin-left, 8);
+    }
+  }
+}
+@media screen and (max-width: 767px) {
+  .pf-btn-wrap {
+    width: 150px;
+    font-size: 14px !important;
+  }
+}
+
+.didi {
+  lottie-player {
+    width: 180px;
+    height: 180px;
+    transition: 0.3s all ease-in-out;
+  }
+}
+.btm-aboutus {
+  // margin-top: 280px;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  .pjt-top-full {
+    padding: 0;
+    width: 100%;
+  }
+
+  .pjt-title {
+    @include vw-font-size-pc(20);
+  }
+
+  .btm-banner-wrap {
+    width: 100%;
+    height: 100%;
+
+    .about-banner {
+      display: flex;
+      flex-direction: column;
+      padding-top: 53.5px;
+      padding-left: 160px;
+      width: 100%;
+      height: 360px;
+      background-image: url("../assets/images/bg_aboutus_origin.png");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: cover;
+      transition:
+        transform 0.4s ease-in-out,
+        background-image 0.2s ease-in-out;
+      // border-bottom: 1px solid #d9dad3;
+      box-sizing: border-box;
+
+      &:hover,
+      &:focus {
+        background-image: url("../assets/images/bg_aboutus_active.png");
+        transform: scale(1.05);
+        // border-bottom: 1px solid #d9dad3;
+      }
+
+      .btm-title {
+        @include vw-font-size-pc(72);
+        display: flex;
+        align-items: center;
+        //  height: 124px;
+        margin-bottom: 24px;
+        font-weight: 600;
+        color: #fff;
+      }
+
+      .btm-txt {
+        @include vw-font-size-pc(36);
+        font-weight: 400;
+        color: #fff;
+      }
+
+      .view-more-btn {
+        display: block;
+        margin-top: 48px;
+        width: auto;
+        height: 29px;
+        font-size: 18px;
+        font-weight: 600;
+        color: #fff;
+
+        &::after {
+          display: block;
+          margin-top: 5px;
+          width: 114px;
+          height: 5px;
+          background: url(../assets/images/btn_arrow_next_white.png) no-repeat center;
+          background-size: 100% 100%;
+          content: "";
+        }
+      }
+    }
+
+    &.black {
+      // transition: .3s all ease-in-out;
+      &:hover {
+        & + .btm-banner-wrap {
+          &.white {
+            .didi {
+              // transition: .3s all ease-in-out;
+              top: -230px;
+              lottie-player {
+                width: 230px;
+                height: 230px;
+                transition: 0.3s all ease-in-out;
+              }
+            }
+          }
+        }
+      }
+
+      .about-banner,
+      .btm-title,
+      .btm-txt,
+      .view-more-btn {
+        align-items: flex-end;
+        color: #1a1c23;
+        text-align: right;
+        transition: all 0.3s ease-in-out;
+      }
+      .about-banner {
+        padding-right: 160px;
+        background-color: #fff;
+        background-image: none;
+
+        &:hover,
+        &:focus {
+          border-bottom: 1px solid #d9dad3;
+          .btm-title {
+            color: #e30d40;
+          }
+        }
+      }
+
+      .btm-title {
+        display: flex;
+        align-items: center;
+      }
+
+      .view-more-btn {
+        &::after {
+          display: block;
+          margin-top: 5px;
+          width: 114px;
+          height: 5px;
+          background: url(../assets/images/btn_arrow_next_g800.png) no-repeat center;
+          background-size: 100% 100%;
+          content: "";
+          transform: scaleX(-1);
+        }
+      }
+    }
+
+    &.white {
+      border-bottom-right-radius: 32px;
+      border-bottom-left-radius: 32px;
+      position: relative;
+
+      &:hover {
+        .didi {
+          top: -230px;
+
+          video {
+            transition: 0.3s all ease-in-out;
+          }
+        }
+      }
+
+      &::before {
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: -1;
+        background-color: #000;
+        content: "";
+      }
+
+      .about-banner,
+      .btm-title,
+      .btm-txt,
+      .view-more-btn {
+        align-items: flex-start;
+        color: #1a1c23;
+        text-align: left;
+        transition: all 0.3s ease-in-out;
+      }
+      .about-banner {
+        padding-right: 160px;
+        border-top: 1px solid #d9dad3;
+        border-bottom-right-radius: 32px;
+        border-bottom-left-radius: 32px;
+        // background-image: none;
+        background: #fff;
+
+        &:hover,
+        &:focus {
+          // border-top:1px solid #d9dad3;
+          .btm-title {
+            color: #e30d40;
+          }
+        }
+      }
+
+      .btm-title {
+        display: flex;
+        align-items: center;
+      }
+
+      .view-more-btn {
+        &::after {
+          display: block;
+          margin-top: 5px;
+          width: 114px;
+          height: 5px;
+          background: url(../assets/images/btn_arrow_next_g800.png) no-repeat center;
+          background-size: 100% 100%;
+          content: "";
+        }
+      }
+    }
+  }
+  .didi {
+    position: absolute;
+    top: -180px;
+    transition: 0.3s all ease-in-out;
+    // @include vw-convert-pc(top, -180);
+    @include vw-convert-pc(left, 127);
+  }
+}
+@media screen and (max-width: 767px) {
+  .btm-aboutus {
+    .btm-banner-wrap.black .about-banner {
+      padding-right: 40px;
+      background-color: transparent;
+    }
+    .btm-banner-wrap .about-banner {
+      padding-left: 60px;
+      .btm-title {
+        @include vw-font-size-mo(48);
+        margin-bottom: 12px;
+        height: auto;
+      }
+      .btm-txt {
+        @include vw-font-size-mo(28);
+      }
+    }
+    .didi {
+      top: -150px;
+    }
+    .btm-banner-wrap.black .about-banner:hover,
+    .btm-banner-wrap.black .about-banner:focus {
+      border-bottom: none;
+    }
+    .btm-banner-wrap.white:hover .didi {
+      top: -180px;
+    }
+    // .btm-banner-wrap.black:hover + .btm-banner-wrap.white .didi {top:-330px;}
+  }
+}
+
+//contact
+.contact-wrap {
+  border-bottom-right-radius: 32px;
+  border-bottom-left-radius: 32px;
+  background-color: #fff;
+
+  + .footer {
+    background-color: #000;
+
+    .footer-txt-wrap {
+      color: #fff;
+    }
+  }
+
+  &::before {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: -1;
+    background-color: #000;
+    content: "";
+  }
+  .title-wrap {
+    .contact {
+      &-txt {
+        font-weight: 700;
+        line-height: 1.24;
+        text-align: start;
+        @include vw-font-size-pc(72);
+      }
+
+      &-info {
+        display: flex;
+        // width: 100%;
+        flex-direction: column;
+      }
+    }
+  }
+
+  .contact {
+    &-info {
+      display: flex;
+      @include vw-convert-pc(margin-top, 32);
+    }
+    &-item {
+      @include vw-font-size-pc(18);
+      font-weight: 500;
+      line-height: 1.6;
+      & + .contact-item {
+        @include vw-convert-pc(margin-left, 32);
+      }
+    }
+  }
+
+  .contact {
+    &-map {
+      width: 100%;
+      background: #f5f5f5;
+      @include vw-convert-pc(height, 520);
+      @include vw-convert-pc(margin-top, 50);
+    }
+  }
+}
+
+.pjt-con-wrap {
+  &.jb,
+  &.hyundai-card,
+  &.sc {
+    display: flex;
+    .pjt {
+      &-copyright {
+        &.white {
+          .pjt-headcopy,
+          .pjt-list {
+            color: #fff;
+          }
+        }
+      }
+      &-copyright,
+      &-content {
+        display: flex;
+        justify-content: space-between;
+        flex-direction: column;
+        width: calc(100% / 2);
+        height: 100%;
+        @include vw-convert-pc(padding-top, 128);
+        @include vw-convert-pc(padding-bottom, 120);
+        @include vw-convert-pc(padding-left, 120);
+      }
+      &-headcopy {
+        width: 100%;
+        height: 100%;
+        color: #1a1c23;
+
+        .pjt-award {
+          margin: 0;
+          padding: 0;
+          img {
+            @include vw-convert-pc(max-width, 52);
+            @include vw-convert-pc(max-height, 72);
+          }
+        }
+        .desc {
+          @include vw-convert-pc(margin-top, 20);
+          font-weight: 400;
+          line-height: 1.6;
+          @include vw-font-size-pc(18);
+        }
+        .txt {
+          padding-top: 0;
+          font-weight: 700;
+          line-height: 1.24;
+          @include vw-font-size-pc(76);
+          @include vw-convert-pc(margin-top, 80);
+          .client {
+            font-weight: 400;
+          }
+        }
+      }
+      &-summary {
+        font-weight: 700;
+        line-height: 1.6;
+        color: #1a1c23;
+      }
+      &-list {
+        display: flex;
+        .title {
+          @include vw-convert-pc(width, 140);
+        }
+        .info {
+          font-weight: 400;
+        }
+      }
+      &-content {
+        display: flex;
+        justify-content: space-between;
+        flex-direction: column;
+        padding-bottom: 0;
+        position: relative;
+        width: calc(100% / 2);
+        height: 100%;
+        @include vw-convert-pc(padding-top, 128);
+        @include vw-convert-pc(padding-bottom, 120);
+        @include vw-convert-pc(padding-left, 120);
+      }
+    }
+  }
+
+  &.jb {
+    background: url(../assets/images/bg_jb_top.png) no-repeat center/ cover;
+    background-position: 100%;
+
+    .pjt {
+      &-content {
+        display: flex;
+        justify-content: space-between;
+        flex-direction: column;
+
+        padding-bottom: 0;
+        position: relative;
+        width: calc(100% / 2);
+        height: 100%;
+        @include vw-convert-pc(padding-top, 128);
+        @include vw-convert-pc(padding-bottom, 120);
+        @include vw-convert-pc(padding-left, 120);
+
+        .img-wrap {
+          display: inline-block;
+          position: absolute;
+          background: url(../assets/images/img_jb_phone02.png) no-repeat center/ cover;
+          background-position: inherit;
+          @include vw-convert-pc(right, 0);
+          @include vw-convert-pc(bottom, 0);
+          @include vw-convert-pc(max-width, 800);
+          @include vw-convert-pc(max-height, 800);
+        }
+      }
+    }
+  }
+
+  &.samsung-life {
+    background: url(../assets/images/bg_samsunglife_pc.png) no-repeat 72% center;
+    background-size: cover;
+    .pjt {
+      &-headcopy {
+        .txt {
+          @include vw-convert-pc(padding-top, 24);
+        }
+      }
+    }
+  }
+  &.kb-wallet {
+    background-color: #f9db6c;
+    .pjt-video {
+      @include vw-convert-pc(width, 697);
+      @include vw-convert-pc(height, 750);
+      display: block;
+      position: relative;
+      z-index: 2;
+      background-color: transparent;
+    }
+  }
+
+  &.kb-remote {
+    background-color: #fff;
+    .pjt-content {
+      position: relative;
+      &::after {
+        display: block;
+        position: absolute;
+        z-index: 1;
+        width: 80%;
+        height: 80%;
+        background: url(../assets/images/bg_kb_wallet_pc.png) no-repeat center / contain;
+        content: "";
+        pointer-events: none;
+      }
+    }
+  }
+
+  &.hana {
+    background-color: #fff;
+
+    .pjt {
+      &-content {
+        position: relative;
+      }
+
+      &-video {
+        @include vw-convert-pc(width, 697);
+        @include vw-convert-pc(height, 750);
+        display: block;
+        position: relative;
+        z-index: 2;
+        background-color: transparent;
+      }
+    }
+  }
+
+  &.woori {
+    background-color: #fff;
+    .pjt-content {
+      position: relative;
+      width: 50%;
+      // &::after {
+      //   content: "";
+      //   display: block;
+      //   position: absolute;
+      //   @include vw-convert-pc(right, 100);
+      //   @include vw-convert-pc(top, 160);
+      //   width: 65%;
+      //   height: 65%;
+      //   background: url(../assets/images/bg_wooriphone_pc.png) no-repeat
+      //     center / contain;
+      //   z-index: 2;
+      //   pointer-events: none;
+      // }
+
+      .pjt-video {
+        display: block;
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        height: 100%;
+        background-color: transparent;
+        scale: 1.3;
+      }
+    }
+  }
+
+  &.hyundai-card {
+    background: url(../assets/images/portfolio/HC_port.png) no-repeat;
+    background-position: 72% 100%;
+    background-size: cover;
+
+    .pjt-content {
+      position: relative;
+    }
+  }
+
+  &.sc {
+    background: #fff url(../assets/images/portfolio/SC_port.png) no-repeat center/ cover;
+    background-position: 90% 100%;
+
+    .pjt {
+      &-content {
+        display: flex;
+        justify-content: space-between;
+        flex-direction: column;
+
+        padding-bottom: 0;
+        position: relative;
+        width: calc(100% / 2);
+        height: 100%;
+
+        .img-wrap {
+          display: inline-block;
+          position: absolute;
+          width: 100%;
+
+          background-position: inherit;
+
+          &::after {
+            display: block;
+            position: absolute;
+            content: url(../assets/images/bg_sc_phone_pc.png);
+            // top: 60%;// ? 이렇게 잡아도 되는지
+            // left: 85%;// ? 이렇게 잡아도 되는지
+            @include vw-convert-pc(top, 108);
+            @include vw-convert-pc(right, 352);
+          }
+
+          img {
+            position: absolute;
+            @include vw-convert-pc(width, 1200);
+            @include vw-convert-pc(height, 712);
+            @include vw-convert-pc(top, 20);
+            @include vw-convert-pc(right, 550);
+          }
+        }
+      }
+    }
+  }
+}
+
+//tb: 1440px
+@media (max-width: 1440px) {
+  .pjt-con-wrap {
+    &.jb {
+    }
+  }
+}
+
+//mo: 767px
+@media (max-width: 767px) {
+  .thumbnail {
+    padding-top: 0;
+    border: 2px solid red;
+  }
+  .pjt-con-wrap {
+    justify-content: flex-start;
+    flex-direction: column;
+    // height: calc(100vh - 56px);
+    width: 100%;
+    @include vw-convert-mo(padding, 30 0 0);
+    .pjt-copyright {
+      justify-content: flex-start;
+      @include vw-convert-mo(padding, 0 20);
+      .pjt-headcopy {
+        .txt {
+          padding-top: 0;
+          @include vw-convert-mo(font-size, 34);
+        }
+      }
+    }
+    .pjt-list {
+      @include vw-convert-mo(font-size, 14);
+      .title {
+        @include vw-convert-mo(width, 88);
+      }
+    }
+    .pjt-summary {
+      @include vw-convert-mo(padding, 0 20);
+    }
+    &.woori {
+      .pjt-content {
+        z-index: 0;
+        width: 100%;
+      }
+    }
+    &.sc {
+      // .pjt-headcopy .txt {
+      //   color:#fff;
+      // }
+      .pjt-copyright {
+        height: auto;
+      }
+      .pjt-content .img-wrap img {
+        top: 0;
+        right: 0;
+        left: 65%;
+      }
+      .pjt-content .img-wrap::after {
+        right: -65%;
+      }
+    }
+  }
+  .pjt-header-wrap {
+    justify-content: flex-start;
+    padding: 15px 20px;
+    // background-color: #fff;
+    height: 56px;
+    .pjt-title {
+      // color: #000;
+      font-size: 18px;
+    }
+  }
+
+  .box-lst-wrap {
+    flex-direction: column;
+    .cols {
+      gap: 10px;
+      flex-direction: row;
+      width: 100%;
+      @include vw-convert-mo(padding, 20 20 0 20);
+      .box-lst {
+        width: 50%;
+        .portfolio-item {
+          .pf-item {
+            height: 168px;
+            &.lg {
+              height: 230px;
+            }
+          }
+          .pf-company {
+            @include vw-convert-mo(font-size, 16);
+            @include vw-convert-mo(padding-bottom, 10);
+          }
+          .pf-desc {
+            @include vw-convert-mo(font-size, 20);
+          }
+          .thumb-label {
+            @include vw-convert-mo(font-size, 16);
+            @include vw-convert-mo(top, 16);
+            @include vw-convert-mo(left, 16);
+          }
+          & + .portfolio-item {
+            margin-top: 10px;
+          }
+        }
+      }
+      & + .cols {
+      }
+    }
+  }
+  .pjt-con-wrap.samsung-life {
+    .pjt {
+      &-list {
+        padding: 0 0.5rem;
+        background-color: #0000005b;
+      }
+    }
+  }
+  .pjt-con-wrap.hyundai-card {
+    .pjt-headcopy {
+      .txt {
+        padding: 0.5rem 1rem;
+        background: #0000005b;
+      }
+    }
+  }
+}
+
+//mo: 480px
+@media (max-width: 480px) {
+  .pjt-con-wrap {
+    &.hyundai-card .pjt-content::after {
+      top: 30%;
+      width: 100%;
+    }
+  }
+}
+.portfolio-item {
+  visibility: inherit !important;
+  opacity: 1 !important;
+}
+// .box-lst > .portfolio-item .pf-item .pf-cont{transform:translateY(100%) scaleY(0);}
+// .box-lst > .portfolio-item .pf-item {
+//   animation: boxLstEff 0.8s ease-out forwards;
+//   transform-origin: bottom;
+//   // height: 0;
+// }
+
+// @keyframes boxLstEff {
+//   0% {transform:translateY(100%) scaleY(0);}
+//   100% {transform:translateY(0) scaleY(1);}
+// }
+// [dnd-eff-delay="delay1"] {animation-delay:.2s !important;}
+// [dnd-eff-delay="delay2"] {animation-delay:.4s !important;}
+// [dnd-eff-delay="delay3"] {animation-delay:.6s !important;}
+// [dnd-eff-delay="delay4"] {animation-delay:.8s !important;}
+// [dnd-eff-delay="delay5"] {animation-delay:1s !important;}
+// [dnd-eff-delay="delay6"] {animation-delay:1.2s !important;}
+// [dnd-eff-delay="delay7"] {animation-delay:1.4s !important;}
+// [dnd-eff-delay="delay8"] {animation-delay:1.6s !important;}
